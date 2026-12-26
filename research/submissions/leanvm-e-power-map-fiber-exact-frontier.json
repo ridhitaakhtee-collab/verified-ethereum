@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM cubic E power map exact fiber frontier: gcd(d,2^192-1) preimages, permutation iff, cubing 3-to-1 (formal)",
+  "claim": "Contribution.result over pinned leanVM@ce9d18fe2679 Spec.Field: E = K[y]/(y^3+y+1) = GF(2^192); every x satisfies x^(2^192)=x; for 0<d and x!=0 the fiber {y | y^d=x^d} has exactly gcd(d,2^192-1) elements; x|->x^d permutes E iff gcd(d,2^192-1)=1; cubing is exactly 3-to-1 on nonzero elements; squaring is bijective; deployed gen (K subfield) satisfies gen^(2^64-1)=1, gen!=0, gen!=1. Positivity of d is sharp (d=0 collapses to 1).",
+  "novelty": "Live GitHub search 2026-12-20 repo:MuncleUscles/verified-ethereum: '192-1 gcd' 0, 'bijective power E' 0, 'cubing fiber E' 1 (closed #2330 GF(2^128) power maps, old quadratic pin), 'power-map fiber' 7 (all GF(2^128)/Poseidon, none cubic E). Nearest: closed #2330 MULFIELD GF(2^128) power-map fiber spectrum (different field E=K[y]/(y^2+y+1) at old pin; here cubic E=GF(2^192), gcd against 2^192-1, cubing 3-to-1 vs GF128 cubing also 3-to-1 but squaring/gen subfield exponent differ), closed #1395 finite-field power-map census GF(2^128), open #3631 cubic E norm frontier (conjugate product, no power fibers), open #3676 quadratic root pairing over GF(2^192) (degree-2 equations, no d-th power fibers), open #2716 GF(2^128) cubing APN differential (different field and property). Live rescan 2026-12-21: merged #3959 (Frobenius=2^64 pow-link/power algebra, no power-map fibers or permutation iff), open #3857 (GF(2^128) Sidon pair sums, different field/property), slug search open/merged 0, cubing-3-to-1 and 192-1-gcd searches 0. Live rescan 2026-12-27: slug search 7 closed hits none same frontier (merged #3959 Frobenius, closed trace #4383/#4151, GF128 norm #2870/DDT #2270/Poseidon #1669/Sidon #3857); power-map-fiber-gcd 3 closed GF(2^128)/Poseidon; no open or merged cubic-E power-fiber occupant.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2330",
+      "relationship": "GF(2^128) MULFIELD power-map fiber spectrum at old quadratic pin; no cubic GF(2^192) E, no gen subfield exponent"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3631",
+      "relationship": "open cubic E norm frontier; conjugate product polynomial, no power-map fibers"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3676",
+      "relationship": "open quadratic root pairing over GF(2^192); degree-2 root pairs, no general d-th power fiber census"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3959",
+      "relationship": "merged cubic Frobenius 2^64 pow-link and power algebra; no d-th power fiber census, no permutation iff, no cubing 3-to-1"
+    }
+  ],
+  "research_direction": "leanVM cubic field E=GF(2^192) power-map fiber and permutation frontier over pinned Spec.Field",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/ce9d18fe2679781bd3e575182234dc4372b176ea/formal/Spec/Field.lean",
+        "title": "leanVM Spec Field (K, E, frobenius, gen)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned Spec.Field defines K=GF(2^64), E=K[y]/(y^3+y+1)=GF(2^192), gen=eOfNat 2 in limb 0; read locally in tools/leanvm-wave2/formal/Spec/Field.lean at the Wave2 pin",
+        "priority_evidence": "Read at pinned commit / opened 2026-12-20; Spec/Field.lean and Common/FieldLaws.lean re-verified byte-identical at live policy pin ce9d18fe on 2026-12-21 (sha256 5b017571 / e03077f9)."
+      },
+      {
+        "reference": "https://docs.numerisect.com/mathematics/modular/",
+        "title": "Modular arithmetic: higher-power residues",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Opened 2026-12-20: higher-power residues section states x^k=a over a cyclic multiplicative group of order p-1 has exactly gcd(k,p-1) solutions when solvable, obtained by multiplying by k-th roots of unity; same cyclic-group mechanism applied here to E^x of order 2^192-1",
+        "priority_evidence": "Read at pinned commit / opened 2026-12-20; Spec/Field.lean and Common/FieldLaws.lean re-verified byte-identical at live policy pin ce9d18fe on 2026-12-21 (sha256 5b017571 / e03077f9)."
+      }
+    ],
+    "discovery_basis": "Offline reserve built 2026-12-20 under Wave2 policy, live rescan 2026-12-21 (dedup open+merged, own-open 0, live policy pin ce9d18fe with Spec/Field.lean + Common/FieldLaws.lean byte-identical to build pin). Spec.Field + Common.FieldLaws same-track merged closure #3333 (cubic E Frobenius fixed locus/trace, merged True live-checked 2026-12-20) and #3532 (prodRound, merged, Common.FieldLaws search hit); E/gen/ofK identifiers in pinned tree Spec/Field.lean (LeanVM.Parameters.E, LeanVM.Protocol.Verifier.gen), Field E instance + E.card in Common.FieldLaws; local compile vs Wave2 policy oleans (gate_lean_path of topslot-verified-ringtarget-20261219) + leanproj Mathlib; Mathlib imports FieldTheory.Finite.Basic (ringtarget used it) and GroupTheory.SpecificGroups.Cyclic (IsCyclic.card_powMonoidHom_ker)"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-e-power-map-fiber-exact-frontier.json",
+    "reproduce": "Bundle v2 imports ['Spec.Field', 'Common.FieldLaws', 'Mathlib.FieldTheory.Finite.Basic', 'Mathlib.GroupTheory.SpecificGroups.Cyclic', 'Mathlib.Tactic'], dependencies [], theorem Contribution.result. Compile bundle source with pinned Lean 4.36.0 --trust=0 -DwarningAsError=true against Wave2 oleans (Spec/Field.lean sha256 5b017571 and Common/FieldLaws.lean e03077f9, byte-identical at live policy pin ce9d18fe2679); #print axioms Contribution.result subset of [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide. Canonical pp.all 7742B, estimated 9678B (proxy, pnp check remeasure at claim). Definitive check is hosted Lean after signed claim."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author: ridhitaakhtee-collab. Own work: Lean formalization of leanVM cubic field E=GF(2^192) power-map fiber and permutation frontier over pinned Spec.Field, anchored to pinned Spec.Field/Common.FieldLaws declarations, exact frontier with sharpness. Neighbouring records cited, not imported. Assisted by an AI agent under the account owner's direction."
+  },
+  "limitations": "Fiber census only for nonzero x and positive d (both sharp: x=0 fiber is {0} for d>0, d=0 fiber is all of E); no image-size/solvability criterion for y^d=a with a not a d-th power, no APN/differential claim, no claim gen is primitive in E (it lies in the K subfield, order dividing 2^64-1). Hosted triviality unmeasured: 6 conjuncts, fiber+permutation-iff substantive, Frobenius x^(2^192)=x and gen facts small share, cubing/squaring corollaries; estimated <0.25 by statement share, remeasure hosted at refill."
+}
